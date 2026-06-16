@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-cursive: "Great Vibes", cursive;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Quicksand", sans-serif;
+}
+
+@keyframes float-balloon {
+  0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes sparkle-pulse {
+  0%, 100% { transform: scale(0.5); opacity: 0.2; }
+  50% { transform: scale(1.3); opacity: 1; filter: drop-shadow(0 0 8px rgba(255,182,193,0.9)); }
+}
+
+/* Custom cursors & smooth details */
+.pink-gradient-mesh {
+  background-color: #fff0f6;
+  background-image: 
+    radial-gradient(at 10% 20%, #fff0f6 0px, transparent 50%),
+    radial-gradient(at 90% 10%, #ffe3ec 0px, transparent 50%),
+    radial-gradient(at 50% 80%, #ffd3e2 0px, transparent 50%),
+    radial-gradient(at 80% 90%, #fff0f6 0px, transparent 50%),
+    radial-gradient(at 20% 90%, #ffd3e2 0px, transparent 50%);
+}
+
+.glow-princess {
+  box-shadow: 0 0 25px rgba(255,105,180,0.25);
+}
+
+.glow-princess-lg {
+  box-shadow: 0 0 50px rgba(255,105,180,0.4);
+}
+
+.sparkle-slow {
+  animation: sparkle-pulse 3s infinite ease-in-out;
+}
+
+.sparkle-fast {
+  animation: sparkle-pulse 1.5s infinite ease-in-out;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa7c11 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-pink-gradient {
+  background: linear-gradient(135deg, #ff4d8d 0%, #ff758f 40%, #ff85a1 70%, #ff9ebb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fff5f8;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffb3c6;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff85a1;
+}
