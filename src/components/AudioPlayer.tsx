@@ -43,7 +43,11 @@ const MELODY: Note[] = [
   { pitch: "F4", freq: 349.23, duration: 2.0 },
 ];
 
-export default function AudioPlayer() {
+interface AudioPlayerProps {
+  autoPlayTrigger?: boolean;
+}
+
+export default function AudioPlayer({ autoPlayTrigger = false }: AudioPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentNoteIndex, setCurrentNoteIndex] = useState<number | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -134,6 +138,21 @@ export default function AudioPlayer() {
       playSequence(0);
     }
   };
+
+  useEffect(() => {
+    if (autoPlayTrigger && !playStateRef.current) {
+      // Lazy init AudioContext
+      if (!audioCtxRef.current) {
+        audioCtxRef.current = new (window.AudioContext || (window as any).webkitAudioContext)();
+      }
+      if (audioCtxRef.current.state === "suspended") {
+        audioCtxRef.current.resume();
+      }
+      playStateRef.current = true;
+      setIsPlaying(true);
+      playSequence(0);
+    }
+  }, [autoPlayTrigger]);
 
   useEffect(() => {
     return () => {

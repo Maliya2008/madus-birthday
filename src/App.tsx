@@ -217,7 +217,7 @@ export default function App() {
     >
       {/* Background Floating Elements & Music Box */}
       <FloatingElements />
-      <AudioPlayer />
+      <AudioPlayer autoPlayTrigger={isOpened} />
 
       {/* Dynamic Sparkle Gun Overlay Renderer */}
       <div className="absolute inset-0 pointer-events-none z-40 overflow-hidden">
@@ -261,26 +261,6 @@ export default function App() {
 
       {/* Header Panel */}
       <header className="w-full max-w-5xl px-6 pt-16 text-center z-20 flex flex-col items-center">
-        {/* Bypass Mode Heart Widget */}
-        <div className="mb-4">
-          <button
-            id="override_countdown_btn"
-            onClick={() => setIsUnlocked(!isUnlocked)}
-            className={`flex items-center gap-2.5 px-4.5 py-2 rounded-full border text-xs font-semibold uppercase tracking-wider transition-all duration-500 shadow-md transform hover:scale-105 ${
-              isUnlocked
-                ? "bg-pink-100 text-pink-700 border-pink-300/60 glow-princess"
-                : "bg-white/95 text-rose-500 border-rose-100 hover:bg-rose-50"
-            }`}
-          >
-            <Sparkles className="w-4 h-4 text-pink-500 animate-spin" />
-            <span>
-              {isUnlocked
-                ? "🎂 Countdown Bypassed: Gift is Unlocked! ✦"
-                : "✨ Bypass Countdown (Click to Open Gift Instantly!)"}
-            </span>
-          </button>
-        </div>
-
         {/* Personalized Girl Name (Decorative Custom Pill) */}
         <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100/90 backdrop-blur-md border border-pink-200 mb-6 transition-all duration-300 shadow-sm mt-4">
           <span className="text-[11px] font-bold uppercase tracking-widest text-pink-500 font-sans">
